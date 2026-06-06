@@ -3,7 +3,6 @@ using ItemQualities;
 using RoR2;
 using RoR2.ContentManagement;
 using RoR2BepInExPack.GameAssetPaths.Version_1_39_0;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
@@ -17,7 +16,7 @@ public class QualityTempShops : BaseUnityPlugin
     public const string PluginGUID = PluginAuthor + "." + PluginName;
     public const string PluginAuthor = "Onyx";
     public const string PluginName = "QualityTempShops";
-    public const string PluginVersion = "1.0.0";
+    public const string PluginVersion = "1.0.1";
 
 	public void Awake()
     {
@@ -29,7 +28,8 @@ public class QualityTempShops : BaseUnityPlugin
 			if (x.Result.TryGetComponent(out PickupDistributorBehavior pickupDistributorBehavior))
 			{
 				QualityPickupDropTable qualityTempDropTable = new QualityPickupDropTable();
-				qualityTempDropTable.RequiredItemTags.Append(ItemTag.CanBeTemporary);
+				qualityTempDropTable.RequiredItemTags = new ItemTag[1];
+				qualityTempDropTable.RequiredItemTags[0] = ItemTag.CanBeTemporary;
 				pickupDistributorBehavior.dropTable = qualityTempDropTable;
 			}
 			if (x.Result.TryGetComponent(out PurchaseInteraction purchaseInteraction))
